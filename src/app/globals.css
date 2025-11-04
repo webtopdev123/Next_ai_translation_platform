@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@plugin '../../hero.ts';
+
+@source '../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+
+    --color-gray: #565E6C;
+    --color-white-blue: #ECF3FF;
+    --color-light-blue: #F0F6FF;
+    --color-sidebar: #FAFAFB;
+    --color-border-grey: #BCC1CA;
+    --color-active-text: #005EEB;
+    --color-text-lg: #171A1F;
+    --color-text-grey-lg: #9095A0;
+    --color-text-email: #424955;
+    --color-text-breadcrumb: #323743;
+    --color-text-link: #636AE8;
+    --color-text-translate: #147567;
+    --color-text-transcribe: #925F00;
+    --color-text-convert: #7F55E0;
+    --color-bg-translate: #EFFCFA;
+    --color-bg-transcribe: #FFF9EC;
+    --color-bg-convert: #F5F2FD;
+    --color-bg-statistics: #F8F9FA;
+    --color-bg-file-dev: #F3F4F6;
+    --color-border-settings: #BDC1CA;
+    --color-bg-tm: #FFDC16;
+    --color-text-limit: #9095A1;
+    --color-text-assets: #565D6D;
+    --color-line-hr: #DEE1E6;
+    --text-mxl: 32px;
+    --text-mgl: 20px;
+    --text-msm: 10px;
+    --text-mxs: 11px;
+}
+
+/* Inter font family */
+.font-inter {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-style: normal;
+}
+
+/* Apply Inter font globally */
+* {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-style: normal;
+}
+
+.nextjs-toast {
+    display: none !important;
+}
+
+/* Mobile sidebar animations */
+.mobile-sidebar-enter {
+    transform: translateX(-100%);
+}
+
+.mobile-sidebar-enter-active {
+    transform: translateX(0%);
+    transition: transform 300ms ease-in-out;
+}
+
+.mobile-sidebar-exit {
+    transform: translateX(0%);
+}
+
+.mobile-sidebar-exit-active {
+    transform: translateX(-100%);
+    transition: transform 300ms ease-in-out;
+}
+
+/* Prevent body scroll when mobile menu is open */
+body.mobile-menu-open {
+    overflow: hidden;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
